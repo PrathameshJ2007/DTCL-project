@@ -4,10 +4,10 @@ import { useEffect, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { analyzeContent, type AnalysisState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Search } from 'lucide-react';
 import { AnalysisResults } from '@/components/analysis-results';
 import { useToast } from '@/hooks/use-toast';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
@@ -35,11 +35,29 @@ function SubmitButton() {
           Analyzing...
         </>
       ) : (
-        'Analyze Content'
+        <>
+          <Search className="mr-2 h-5 w-5" />
+          Search
+        </>
       )}
     </Button>
   );
 }
+
+const services = [
+  {
+    title: 'Message analysis',
+    description: "Our Message Analysis service checks your WhatsApp messages in detail. We spot any risks and confirm if they're real, by reviewing the content, context, and source, so you stay safe and informed.",
+  },
+  {
+    title: 'Link safety check',
+    description: 'With our Link Safety Check service, we scrutinize URLs to detect fraudulent links and unsafe content. Our technology alerts you to potential risks, helping you safeguard the web with confidence.',
+  },
+  {
+    title: 'Digital trust code',
+    description: 'Our Digital Trust Code feature forms a quick summary of message and link safety. It explains why any risks were found, so you can understand and avoid unsafe communications.',
+  }
+];
 
 export default function Home() {
   const [state, formAction] = useActionState(analyzeContent, initialState);
@@ -84,29 +102,52 @@ export default function Home() {
         </p>
       </header>
 
-      <main className="w-full max-w-3xl space-y-8">
-        <Card className="shadow-lg">
-          <CardContent className="p-6">
-            <form action={formAction} className="space-y-4">
-              <Textarea
-                name="content"
-                placeholder="Paste WhatsApp messages, emails, website links, or any text here..."
-                className="min-h-[150px] text-base"
-                required
-                aria-label="Content to analyze"
-              />
-              <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                 <p className="text-sm text-destructive min-h-[20px] order-2 sm:order-1">
-                  {state.errors?.content?.[0]}
-                </p>
-                <div className="w-full sm:w-auto order-1 sm:order-2">
-                   <SubmitButton />
-                </div>
+      <main className="w-full max-w-5xl space-y-12">
+        <section className="w-full">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+              <div className="md:col-span-1">
+                  <h2 className="text-2xl font-bold">Services We Provide</h2>
               </div>
-            </form>
-          </CardContent>
-        </Card>
+              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {services.map((service) => (
+                  <Card key={service.title} className="bg-accent/50 border-0 shadow-md hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <CardTitle className="text-lg">{service.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground pt-0">
+                      <p>{service.description}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+          </div>
+        </section>
         
+        <section>
+          <div className="w-full max-w-3xl mx-auto">
+            <h2 className="text-2xl font-bold text-center mb-4">Enter your message</h2>
+            <Card className="shadow-lg">
+              <CardContent className="p-6">
+                <form action={formAction} className="space-y-4">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <Input
+                      name="content"
+                      placeholder="Enter message here..."
+                      className="flex-grow text-base h-12"
+                      required
+                      aria-label="Content to analyze"
+                    />
+                    <SubmitButton />
+                  </div>
+                  <p className="text-sm text-destructive min-h-[20px]">
+                    {state.errors?.content?.[0]}
+                  </p>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <AnalysisResults state={state} />
       </main>
 
