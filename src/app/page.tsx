@@ -111,7 +111,7 @@ export default function Home() {
       </main>
 
       <footer className="text-center mt-12 text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} TrustNavigator. All rights reserved. Powered by Firebase and Google AI.</p>
+        <p>&copy; {new Date().getFullYear()} TrustNavigator. All rights reserved.</p>
       </footer>
     </div>
   );
