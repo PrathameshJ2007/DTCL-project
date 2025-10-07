@@ -130,18 +130,18 @@ export default function Home() {
         
         <AnalysisResults state={state} />
 
-        <section className="w-full">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
-              <div className="md:col-span-1">
-                  <h2 className="text-3xl font-bold">Services We Provide</h2>
+        <section className="w-full max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="lg:sticky lg:top-8">
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Services We Provide</h2>
               </div>
-              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {services.map((service) => (
-                  <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-lg transition-shadow duration-300">
+                  <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
                     <CardHeader>
-                      <CardTitle className="text-lg font-semibold">{service.title}</CardTitle>
+                      <CardTitle className="text-xl font-semibold">{service.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="text-sm text-muted-foreground pt-0">
+                    <CardContent className="text-base text-muted-foreground pt-0">
                       <p>{service.description}</p>
                     </CardContent>
                   </Card>
