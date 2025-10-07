@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'TrustGuard',
+  title: 'TrustNavigator',
   description: 'AI-powered shield against digital deception',
 };
 

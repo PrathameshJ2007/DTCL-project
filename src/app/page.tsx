@@ -77,7 +77,7 @@ export default function Home() {
           <Logo />
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark tracking-tight font-headline">
-          TrustGuard
+          TrustNavigator
         </h1>
         <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
           Your AI-powered shield against digital deception. Paste any text to assess its trustworthiness.
