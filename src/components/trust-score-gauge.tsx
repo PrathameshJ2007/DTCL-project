@@ -29,14 +29,16 @@ export function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
   
   const radius = 80;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (displayScore / 100) * circumference;
+  // We want a gap at the bottom, so we'll use about 75% of the circle
+  const arcLength = circumference * 0.75;
+  const offset = arcLength - (displayScore / 100) * arcLength;
 
   const colorClass = getScoreColor(score);
   const colorHex = getScoreColorHex(score);
 
   return (
     <div className="relative flex flex-col items-center justify-center w-48 h-48" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100} aria-label={`Trust Score: ${score} out of 100`}>
-      <svg width="200" height="200" viewBox="0 0 200 200" className="absolute -rotate-90">
+      <svg width="200" height="200" viewBox="0 0 200 200" className="absolute" style={{ transform: 'rotate(135deg)' }}>
         <circle
           cx="100"
           cy="100"
@@ -44,6 +46,8 @@ export function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
           fill="none"
           stroke="hsl(var(--muted))"
           strokeWidth="16"
+          strokeDasharray={arcLength}
+          strokeLinecap="round"
         />
         <circle
           cx="100"
@@ -53,7 +57,7 @@ export function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
           stroke={colorHex}
           strokeWidth="16"
           strokeLinecap="round"
-          strokeDasharray={circumference}
+          strokeDasharray={arcLength}
           strokeDashoffset={offset}
           className="transition-all duration-1000 ease-out"
         />
