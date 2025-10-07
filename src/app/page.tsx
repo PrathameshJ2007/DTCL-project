@@ -135,17 +135,29 @@ export default function Home() {
               <div className="lg:sticky lg:top-8">
                   <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Services We Provide</h2>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {services.map((service) => (
-                  <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
-                    <CardHeader>
-                      <CardTitle className="text-xl font-semibold">{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-base text-muted-foreground pt-0">
-                      <p>{service.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
+              <div className="grid grid-cols-1 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {services.slice(0, 2).map((service) => (
+                    <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
+                      <CardHeader>
+                        <CardTitle className="text-xl font-semibold">{service.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="text-base text-muted-foreground pt-0">
+                        <p>{service.description}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+                <div className="flex justify-center">
+                    <Card key={services[2].title} className="w-full sm:w-1/2 bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
+                        <CardHeader>
+                        <CardTitle className="text-xl font-semibold">{services[2].title}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-base text-muted-foreground pt-0">
+                        <p>{services[2].description}</p>
+                        </CardContent>
+                    </Card>
+                </div>
               </div>
           </div>
         </section>
