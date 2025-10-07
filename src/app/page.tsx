@@ -52,7 +52,7 @@ const services = [
   },
   {
     title: 'Link safety check',
-    description: 'With our Link Safety Check service, we scrutinize URLs to detect fraudulent links and unsafe content. Our technology alerts you to potential risks, helping you safeguard the web with confidence.',
+    description: 'our Link Safety Check service, we scrutinize URLs to detect fraudulent links and unsafe content. Our technology alerts you to potential risks, helping you safeguard the web with confidence.',
   },
   {
     title: 'Digital trust code',
@@ -99,7 +99,7 @@ export default function Home() {
           TrustNavigator
         </h1>
         <p className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Your AI-powered shield against digital deception. Paste any text to assess its trustworthiness.
+          Our AI-powered shield against digital deception. Paste any text to assess its trustworthiness.
         </p>
       </header>
 
