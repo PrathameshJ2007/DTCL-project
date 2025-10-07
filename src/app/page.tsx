@@ -1,17 +1,15 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
+import { AlertTriangle, CheckCircle2, Loader2, Search } from 'lucide-react';
 import { analyzeContent, type AnalysisState } from '@/app/actions';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Logo } from '@/components/logo';
-import { Loader2, Search } from 'lucide-react';
 import { AnalysisResults } from '@/components/analysis-results';
+import { Logo } from '@/components/logo';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle2, AlertTriangle } from 'lucide-react';
-import { useEffect } from 'react';
 
 const initialState: AnalysisState = {
   status: 'initial',
@@ -132,22 +130,18 @@ export default function Home() {
         <AnalysisResults state={state} />
 
         <section className="w-full max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-              <div className="lg:sticky lg:top-8">
-                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Services We Provide</h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {services.map((service) => (
-                  <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
-                    <CardHeader>
-                      <CardTitle className="text-xl font-semibold">{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-base text-muted-foreground pt-0">
-                      <p>{service.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-8 text-center">Services We Provide</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service) => (
+              <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out">
+                <CardHeader>
+                  <CardTitle className="text-xl font-semibold">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-base text-muted-foreground pt-0">
+                  <p>{service.description}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
