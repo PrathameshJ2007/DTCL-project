@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { analyzeContent, type AnalysisState } from '@/app/actions';
@@ -9,6 +10,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 import { Loader2 } from 'lucide-react';
 import { AnalysisResults } from '@/components/analysis-results';
+import { useToast } from '@/hooks/use-toast';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
 
 const initialState: AnalysisState = {
   status: 'initial',
@@ -41,6 +44,32 @@ function SubmitButton() {
 
 export default function Home() {
   const [state, formAction] = useActionState(analyzeContent, initialState);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (state.status === 'success' && state.data) {
+      if (state.data.isSafe) {
+        toast({
+          title: 'Verified',
+          description: 'This content appears to be safe.',
+          action: <CheckCircle2 className="text-green-500" />,
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Potentially Unsafe',
+          description: 'This content has been flagged as potentially unsafe.',
+          action: <AlertTriangle className="text-white" />,
+        });
+      }
+    } else if (state.status === 'error' && !state.errors) {
+      toast({
+        variant: 'destructive',
+        title: 'Analysis Failed',
+        description: state.message,
+      });
+    }
+  }, [state, toast]);
 
   return (
     <div className="flex flex-col items-center min-h-screen bg-background text-foreground p-4 sm:p-6 md:p-8">
