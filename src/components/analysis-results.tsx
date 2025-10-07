@@ -17,8 +17,8 @@ function LoadingSkeleton() {
         <Skeleton className="h-5 w-1/2" />
       </CardHeader>
       <CardContent className="grid gap-8 md:grid-cols-5">
-        <div className="md:col-span-2 flex flex-col items-center gap-4">
-          <Skeleton className="h-32 w-48 rounded-lg" />
+        <div className="md:col-span-2 flex flex-col items-center justify-center gap-4">
+          <Skeleton className="h-48 w-48 rounded-full" />
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-5/6" />
         </div>
@@ -77,7 +77,7 @@ function ResultsDisplay({ data }: { data: NonNullable<AnalysisState['data']> }) 
       <CardContent className="p-6 grid gap-8 md:grid-cols-5">
         <div className="md:col-span-2 flex flex-col items-center justify-center text-center gap-4 border-b md:border-b-0 md:border-r pb-6 md:pb-0 md:pr-6">
            <TrustScoreGauge score={trustScore} />
-           <p className="text-sm text-muted-foreground leading-relaxed">{scoreReason}</p>
+           <p className="text-sm text-muted-foreground leading-relaxed mt-4">{scoreReason}</p>
         </div>
         <div className="md:col-span-3">
             <h3 className="flex items-center text-xl font-semibold mb-2">

@@ -8,9 +8,9 @@ type TrustScoreGaugeProps = {
 };
 
 const getScoreColor = (score: number): string => {
-  if (score < 40) return 'stroke-destructive';
-  if (score < 70) return 'stroke-yellow-500';
-  return 'stroke-green-500';
+  if (score < 40) return 'text-destructive';
+  if (score < 70) return 'text-yellow-500';
+  return 'text-green-500';
 };
 
 const getScoreColorHex = (score: number): string => {
@@ -27,25 +27,28 @@ export function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
     return () => cancelAnimationFrame(animation);
   }, [score]);
   
-  const radius = 50;
-  const circumference = Math.PI * radius; // Half circle
+  const radius = 80;
+  const circumference = 2 * Math.PI * radius;
   const offset = circumference - (displayScore / 100) * circumference;
 
   const colorClass = getScoreColor(score);
   const colorHex = getScoreColorHex(score);
 
   return (
-    <div className="relative flex flex-col items-center" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100} aria-label={`Trust Score: ${score} out of 100`}>
-      <svg width="200" height="100" viewBox="0 0 200 100" className="-mt-4">
-        <path
-          d="M 20 90 A 80 80 0 0 1 180 90"
+    <div className="relative flex flex-col items-center justify-center w-48 h-48" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100} aria-label={`Trust Score: ${score} out of 100`}>
+      <svg width="200" height="200" viewBox="0 0 200 200" className="absolute -rotate-90">
+        <circle
+          cx="100"
+          cy="100"
+          r={radius}
           fill="none"
           stroke="hsl(var(--muted))"
           strokeWidth="16"
-          strokeLinecap="round"
         />
-        <path
-          d="M 20 90 A 80 80 0 0 1 180 90"
+        <circle
+          cx="100"
+          cy="100"
+          r={radius}
           fill="none"
           stroke={colorHex}
           strokeWidth="16"
@@ -55,8 +58,8 @@ export function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
           className="transition-all duration-1000 ease-out"
         />
       </svg>
-      <div className="absolute bottom-0 flex flex-col items-center">
-        <span className={cn("text-4xl font-bold font-headline", colorClass.replace('stroke-', 'text-'))} style={{color: colorHex}}>
+      <div className="absolute flex flex-col items-center">
+        <span className={cn("text-5xl font-bold font-headline", colorClass)} style={{color: colorHex}}>
           {Math.round(displayScore)}
         </span>
         <span className="text-sm font-medium text-muted-foreground">Trust Score</span>
