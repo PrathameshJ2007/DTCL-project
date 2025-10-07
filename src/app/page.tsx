@@ -90,43 +90,23 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center min-h-screen bg-background text-foreground p-4 sm:p-6 md:p-8">
-      <header className="text-center mb-8">
+      <header className="text-center mb-12">
         <div className="inline-block mb-4">
           <Logo />
         </div>
-        <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark tracking-tight font-headline">
+        <h1 className="text-4xl sm:text-5xl font-bold text-primary tracking-tighter">
           TrustNavigator
         </h1>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto">
           Your AI-powered shield against digital deception. Paste any text to assess its trustworthiness.
         </p>
       </header>
 
-      <main className="w-full max-w-5xl space-y-12">
-        <section className="w-full">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
-              <div className="md:col-span-1">
-                  <h2 className="text-2xl font-bold">Services We Provide</h2>
-              </div>
-              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {services.map((service) => (
-                  <Card key={service.title} className="bg-accent/50 border-0 shadow-md hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <CardTitle className="text-lg">{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-sm text-muted-foreground pt-0">
-                      <p>{service.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-          </div>
-        </section>
-        
+      <main className="w-full max-w-5xl space-y-16">
         <section>
           <div className="w-full max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold text-center mb-4">Enter your message</h2>
-            <Card className="shadow-lg">
+            <h2 className="text-3xl font-bold text-center mb-6">Enter your message</h2>
+            <Card className="shadow-lg border-2 border-primary/10">
               <CardContent className="p-6">
                 <form action={formAction} className="space-y-4">
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -147,11 +127,32 @@ export default function Home() {
             </Card>
           </div>
         </section>
-
+        
         <AnalysisResults state={state} />
+
+        <section className="w-full">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+              <div className="md:col-span-1">
+                  <h2 className="text-3xl font-bold">Services We Provide</h2>
+              </div>
+              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {services.map((service) => (
+                  <Card key={service.title} className="bg-card border-border/80 shadow-md hover:shadow-lg transition-shadow duration-300">
+                    <CardHeader>
+                      <CardTitle className="text-lg font-semibold">{service.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground pt-0">
+                      <p>{service.description}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+          </div>
+        </section>
+
       </main>
 
-      <footer className="text-center mt-12 text-sm text-muted-foreground">
+      <footer className="text-center mt-16 text-sm text-muted-foreground">
         <p>&copy; {new Date().getFullYear()} TrustNavigator. All rights reserved.</p>
       </footer>
     </div>
