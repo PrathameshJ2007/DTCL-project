@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useActionState } from 'react';
+import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { analyzeContent, type AnalysisState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { Loader2, Search } from 'lucide-react';
 import { AnalysisResults } from '@/components/analysis-results';
 import { useToast } from '@/hooks/use-toast';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { useEffect } from 'react';
 
 const initialState: AnalysisState = {
   status: 'initial',
@@ -47,7 +48,7 @@ function SubmitButton() {
 const services = [
   {
     title: 'Message analysis',
-    description: "Our Message Analysis service checks your WhatsApp messages in detail. We spot any risks and confirm if they're real, by reviewing the content, context, and source, so you stay safe and informed.",
+    description: "our Message Analysis service checks your WhatsApp messages in detail. We spot any risks and confirm if they're real, by reviewing the content, context, and source, so you stay safe and informed.",
   },
   {
     title: 'Link safety check',
@@ -55,7 +56,7 @@ const services = [
   },
   {
     title: 'Digital trust code',
-    description: 'Our Digital Trust Code feature forms a quick summary of message and link safety. It explains why any risks were found, so you can understand and avoid unsafe communications.',
+    description: 'our Digital Trust Code feature forms a quick summary of message and link safety. It explains why any risks were found, so you can understand and avoid unsafe communications.',
   }
 ];
 
