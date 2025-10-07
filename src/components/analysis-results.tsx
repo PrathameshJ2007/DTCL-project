@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { TrustScoreGauge } from '@/components/trust-score-gauge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertTriangle, CheckCircle2, Info, ServerCrash, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, ServerCrash, Sparkles, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { Separator } from './ui/separator';
 
 function LoadingSkeleton() {
@@ -55,7 +55,7 @@ function ErrorState({ message }: { message: string }) {
 
 
 function ResultsDisplay({ data }: { data: NonNullable<AnalysisState['data']> }) {
-  const { isSafe, trustScore, summary, safetyReason, scoreReason } = data;
+  const { isSafe, trustScore, summary, safetyReason, positiveSignals, negativeSignals } = data;
 
   return (
     <Card className="shadow-lg overflow-hidden">
@@ -74,17 +74,38 @@ function ResultsDisplay({ data }: { data: NonNullable<AnalysisState['data']> }) 
           </div>
         </div>
       </CardHeader>
-      <CardContent className="p-6 grid gap-8 md:grid-cols-5">
-        <div className="md:col-span-2 flex flex-col items-center justify-center text-center gap-4 border-b md:border-b-0 md:border-r pb-6 md:pb-0 md:pr-6">
+      <CardContent className="p-6 grid gap-8 md:grid-cols-2">
+        <div className="flex flex-col items-center justify-center text-center gap-4 border-b md:border-b-0 md:border-r pb-6 md:pb-0 md:pr-6">
            <TrustScoreGauge score={trustScore} />
-           <p className="text-sm text-muted-foreground leading-relaxed mt-4">{scoreReason}</p>
         </div>
-        <div className="md:col-span-3">
-            <h3 className="flex items-center text-xl font-semibold mb-2">
-                <Sparkles className="h-5 w-5 mr-2 text-primary" />
-                AI Summary
-            </h3>
-            <p className="text-foreground/90 leading-relaxed">{summary}</p>
+        <div className="space-y-6">
+          <div>
+              <h3 className="flex items-center text-xl font-semibold mb-3 text-green-600">
+                  <ThumbsUp className="h-5 w-5 mr-2" />
+                  Positive Signals
+              </h3>
+              {positiveSignals.length > 0 ? (
+                <ul className="list-disc pl-5 space-y-1 text-foreground/90">
+                  {positiveSignals.map((signal, index) => <li key={index}>{signal}</li>)}
+                </ul>
+              ) : (
+                <p className="text-muted-foreground text-sm">No specific positive signals identified.</p>
+              )}
+          </div>
+          <Separator />
+          <div>
+              <h3 className="flex items-center text-xl font-semibold mb-3 text-destructive">
+                  <ThumbsDown className="h-5 w-5 mr-2" />
+                  Negative Signals
+              </h3>
+              {negativeSignals.length > 0 ? (
+                <ul className="list-disc pl-5 space-y-1 text-foreground/90">
+                  {negativeSignals.map((signal, index) => <li key={index}>{signal}</li>)}
+                </ul>
+              ) : (
+                <p className="text-muted-foreground text-sm">No specific negative signals identified.</p>
+              )}
+          </div>
         </div>
       </CardContent>
     </Card>

@@ -24,7 +24,8 @@ const CalculateDigitalTrustScoreOutputSchema = z.object({
     .min(0)
     .max(100)
     .describe('The calculated Digital Trust Score (0-100).'),
-  reason: z.string().describe('The reason for the calculated trust score.'),
+  positiveSignals: z.array(z.string()).describe('A list of positive signals that increase the trust score.'),
+  negativeSignals: z.array(z.string()).describe('A list of negative signals that decrease the trust score.'),
 });
 export type CalculateDigitalTrustScoreOutput = z.infer<
   typeof CalculateDigitalTrustScoreOutputSchema
@@ -53,7 +54,7 @@ const calculateDigitalTrustScorePrompt = ai.definePrompt({
   - An "unsafe" safety decision should result in a very low trust score.
   - The summary provides context and should be used to adjust the score accordingly.
 
-  Explain the reasoning behind the score in the reason field.
+  Provide a list of "positive signals" that support a high trust score and "negative signals" that support a low trust score. If there are no signals for a category, return an empty array.
   `,
 });
 

@@ -10,7 +10,8 @@ type AnalysisData = {
   isSafe: boolean;
   safetyReason: string;
   trustScore: number;
-  scoreReason: string;
+  positiveSignals: string[];
+  negativeSignals: string[];
 };
 
 export type AnalysisState = {
@@ -64,7 +65,7 @@ export async function analyzeContent(
     const { isSafe, reason: safetyReason } = await analyzeAndDetermineSafety({ summary, blacklistResults });
 
     // 5. Digital Trust Score Calculation
-    const { trustScore, reason: scoreReason } = await calculateDigitalTrustScore({
+    const { trustScore, positiveSignals, negativeSignals } = await calculateDigitalTrustScore({
       summary,
       blacklistMatches,
       safetyDecision: isSafe ? 'safe' : 'unsafe',
@@ -78,7 +79,8 @@ export async function analyzeContent(
         isSafe,
         safetyReason,
         trustScore,
-        scoreReason,
+        positiveSignals,
+        negativeSignals,
       },
       errors: null,
     };
