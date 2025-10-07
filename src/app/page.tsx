@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useActionState } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { analyzeContent, type AnalysisState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -112,7 +111,7 @@ export default function Home() {
       </main>
 
       <footer className="text-center mt-12 text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} TrustGuard. Powered by Firebase and Google AI.</p>
+        <p>&copy; {new Date().getFullYear()} TrustNavigator. All rights reserved. Powered by Firebase and Google AI.</p>
       </footer>
     </div>
   );
